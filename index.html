@@ -221,17 +221,15 @@ h1,h2,h3,p{margin:0;}
 @keyframes neon{0%,100%{filter:brightness(1);}50%{filter:brightness(1.18);}}
 .k-body{display:flex; gap:10px; padding:12px 12px 14px;
   background:repeating-linear-gradient(0deg,#fbf2ff 0 22px,#f6e9ff 22px 24px);}
-.k-side{width:44%; display:flex; flex-direction:column; gap:8px;}
-.k-board{background:#fff; border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--shadow); padding:5px 5px 6px;}
-.k-board-title{display:block; text-align:center; font-size:9px; color:#8a56c9; margin-bottom:4px; letter-spacing:.06em;}
-.mini-strips{display:flex; justify-content:center; gap:5px;}
-.mini-strip{width:15px; height:52px; border:2px solid var(--ink); padding:2px; display:flex; flex-direction:column; gap:2px; background:#ffd6ec;}
+.k-side{width:44%; display:flex; flex-direction:column;}
+.k-board{flex:1; display:flex; flex-direction:column; background:#fff; border:2.5px solid var(--ink);
+  box-shadow:3px 3px 0 var(--shadow); padding:7px 6px 8px;}
+.k-board-title{display:block; text-align:center; font-size:10px; color:#8a56c9; margin-bottom:5px; letter-spacing:.08em;}
+.mini-strips{flex:1; display:flex; justify-content:center; align-items:stretch; gap:6px;}
+.mini-strip{width:20px; border:2px solid var(--ink); padding:2px; display:flex; flex-direction:column; gap:2px; background:#ffd6ec;}
 .mini-strip.lav{background:#e4d4ff;}
 .mini-strip.mint{background:#ccf5ea;}
 .mini-strip i{flex:1; display:block; background:linear-gradient(135deg,#ff9ad9,#9f7bff);}
-.k-poster{background:linear-gradient(180deg,#ffb0e0,#c391ff); border:2.5px solid var(--ink);
-  box-shadow:3px 3px 0 var(--shadow); color:#fff; text-shadow:1.5px 1.5px 0 #5a2a86; font-size:10px; line-height:1.45;
-  text-align:center; padding:6px 4px; transform:rotate(-2deg);}
 .k-door{position:relative; flex:1; min-height:168px; border:3px solid var(--ink); border-radius:8px 8px 0 0;
   background:#2a1540; overflow:hidden; cursor:pointer; box-shadow:inset 0 0 0 2px #ffd6ec;}
 .k-door:focus-visible{outline:3px solid #fff35c; outline-offset:2px;}
@@ -605,7 +603,6 @@ h1,h2,h3,p{margin:0;}
                     <div class="mini-strip mint"><i></i><i></i><i></i><i></i></div>
                   </div>
                 </div>
-                <div class="k-poster">2번 출구<br>나오면 바로!<br>♡</div>
               </div>
               <div class="k-door" id="kDoor" role="button" tabindex="0" aria-label="반짝이는 커튼을 눌러 부스 안으로 들어가기">
                 <div class="k-inside"><span>IN ♡</span><small>WELCOME</small></div>
@@ -1464,15 +1461,15 @@ h1,h2,h3,p{margin:0;}
     setTimeout(function () {
       if (tok !== chatToken || state.step !== 2) return;
       addBub('me', '아니..? 왜?');
-    }, 420);
+    }, 950);
     setTimeout(function () {
       if (tok !== chatToken || state.step !== 2) return;
       addBub('bff', '혹시.. 시간있어?');
-    }, 840);
+    }, 1950);
     setTimeout(function () {
       if (tok !== chatToken || state.step !== 2) return;
       renderChoices();
-    }, 1180);
+    }, 2750);
   }
   el.chatActions.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -1486,18 +1483,18 @@ h1,h2,h3,p{margin:0;}
     var tok = chatToken;
     el.chatActions.innerHTML = '';
     (async function () {
-      await sleep(160);
+      await sleep(240);
       if (tok !== chatToken || state.step !== 2) return;
       addBub('me', myLine);
       var t = addTyping();
-      await sleep(560);
+      await sleep(1000);
       if (tok !== chatToken || state.step !== 2) return;
       t.remove();
       addBub('bff', replyLine);
-      await sleep(140);
+      await sleep(900);
       if (tok !== chatToken || state.step !== 2) return;
       addPhotoBub('bff');
-      await sleep(200);
+      await sleep(800);
       if (tok !== chatToken || state.step !== 2) return;
       el.chatActions.innerHTML = '<button class="btn primary wide" type="button" data-go="3">' + ctaLabel + '</button>';
     })();
